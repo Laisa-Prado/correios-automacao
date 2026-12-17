@@ -1,0 +1,7 @@
+bin/
+obj/
+TestResults/
+screenshots/
+*.feature.cs
+.vs/
+.idea/

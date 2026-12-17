@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>Simulador - busca de CEP</title></head>
+<body>
+  <h1>Simulador para testes (não é o site dos Correios)</h1>
+  <input id="endereco" type="text">
+  <button id="btn_pesquisar" type="button">Buscar</button>
+  <div id="mensagem-resultado" hidden></div>
+  <table id="resultado-DNEC" hidden>
+    <thead><tr><th>Logradouro/Nome</th><th>Bairro/Distrito</th><th>Localidade/UF</th><th>CEP</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <script>
+    const addresses = { '01013001': ['Rua Quinze de Novembro - lado ímpar', 'Centro', 'São Paulo/SP', '01013-001'] };
+    document.getElementById('btn_pesquisar').addEventListener('click', () => {
+      const address = addresses[document.getElementById('endereco').value.replace(/\D/g, '')];
+      setTimeout(() => { // mimics the server response
+        const message = document.getElementById('mensagem-resultado');
+        message.textContent = address ? 'Resultado da Busca por Endereço ou CEP' : 'Não há dados a serem exibidos';
+        message.hidden = false;
+        if (!address) return;
+        const table = document.getElementById('resultado-DNEC');
+        const row = table.tBodies[0].insertRow();
+        address.forEach(value => { row.insertCell().textContent = value; });
+        table.hidden = false;
+      }, 150);
+    });
+  </script>
+</body>
+</html>

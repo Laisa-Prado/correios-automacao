@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><title>Simulador - rastreamento</title>
+  <style>#alerta { display: none } #alerta.aberto { display: block }</style>
+</head>
+<body>
+  <h1>Simulador para testes (não é o site dos Correios)</h1>
+  <input id="objeto" type="text">
+  <button id="b-pesquisar" type="button">Consultar</button>
+  <div class="campos captcha"><div class="mensagem"></div></div>
+  <div id="alerta"><div class="msg"></div></div>
+  <script>
+    // S10 postal standard check digit: weights 8 6 4 2 3 5 9 7, modulo 11.
+    const isValidCode = code => {
+      const parts = /^[A-Z]{2}(\d{8})(\d)[A-Z]{2}$/.exec(code);
+      if (!parts) return false;
+      const weights = [8, 6, 4, 2, 3, 5, 9, 7];
+      const sum = [...parts[1]].reduce((total, digit, i) => total + digit * weights[i], 0);
+      const remainder = 11 - (sum % 11);
+      return Number(parts[2]) === (remainder === 10 ? 0 : remainder === 11 ? 5 : remainder);
+    };
+    document.getElementById('b-pesquisar').addEventListener('click', () => {
+      const alertBox = document.getElementById('alerta');
+      const show = text => { alertBox.querySelector('.msg').textContent = text; alertBox.classList.add('aberto'); };
+      show('Buscando...');
+      const code = document.getElementById('objeto').value.trim().toUpperCase();
+      setTimeout(() => show(isValidCode(code) ? 'Objeto postado' : 'Código de rastreamento inválido'), 150);
+    });
+  </script>
+</body>
+</html>
